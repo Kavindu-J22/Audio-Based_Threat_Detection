@@ -1,0 +1,95 @@
+# Smart School Audio-Based Threat Detection System Configuration
+
+# Audio Processing Settings
+audio:
+  sample_rate: 16000  # Hz
+  chunk_duration: 3.0  # seconds
+  overlap: 0.5  # seconds
+  n_mfcc: 40
+  n_fft: 2048
+  hop_length: 512
+  n_mels: 128
+  
+# Non-Speech Threat Detection Model
+non_speech_model:
+  name: "non_speech_threat_detector"
+  architecture: "1D-CNN-LSTM"
+  classes:
+    - "crying"
+    - "shouting"
+    - "screaming"
+    - "banging"
+    - "glass_breaking"
+    - "normal"
+  input_shape: [40, 259]  # [n_mfcc, time_steps]
+  cnn_filters: [64, 128, 256]
+  cnn_kernel_size: 3
+  lstm_units: [128, 64]
+  dropout_rate: 0.3
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 100
+  
+# Speech Threat Detection Model
+speech_model:
+  name: "speech_threat_detector"
+  architecture: "STT-Keyword-Detection"
+  languages:
+    - "en"  # English
+    - "si"  # Sinhala
+  threat_keywords:
+    english:
+      - "kill"
+      - "hurt"
+      - "attack"
+      - "weapon"
+      - "gun"
+      - "knife"
+      - "bomb"
+      - "die"
+      - "shoot"
+    sinhala:
+      - "මරනවා"  # kill
+      - "තුවාල"  # hurt
+      - "ප්‍රහාරය"  # attack
+      - "ආයුධ"  # weapon
+  profanity_detection: true
+  confidence_threshold: 0.7
+  
+# Adaptive Noise Profiling
+noise_profiling:
+  enabled: true
+  profile_duration: 10.0  # seconds
+  update_interval: 300  # seconds (5 minutes)
+  noise_reduction_strength: 0.5
+  
+# Performance Requirements
+performance:
+  max_latency: 3.0  # seconds
+  edge_device: true
+  model_optimization: "quantization"  # Options: quantization, pruning, both
+  target_device: "cpu"  # Options: cpu, gpu, edge_tpu
+  
+# Privacy Settings
+privacy:
+  discard_raw_audio: true
+  store_features_only: true
+  anonymize_alerts: false
+  retention_days: 30
+  
+# Alert System
+alerts:
+  api_endpoint: "http://localhost:8000/api/threats"
+  api_key: "${API_KEY}"
+  retry_attempts: 3
+  retry_delay: 2  # seconds
+  alert_cooldown: 10  # seconds between same threat type
+  
+# Paths
+paths:
+  models: "./models"
+  data: "./data"
+  logs: "./logs"
+  checkpoints: "./checkpoints"
+  noise_profiles: "./noise_profiles"
+
