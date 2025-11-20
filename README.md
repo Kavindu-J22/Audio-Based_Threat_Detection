@@ -32,8 +32,8 @@ pip install -r requirements.txt
 
 ```
 .
-├── models/                 # Model architectures
-│   ├── non_speech_detector.py
+├── models/                 
+│   ├── non_speech_detector.py  # Model architectures
 │   └── speech_detector.py
 ├── utils/                  # Utility modules
 │   ├── feature_extraction.py

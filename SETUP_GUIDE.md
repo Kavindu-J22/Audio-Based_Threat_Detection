@@ -65,17 +65,17 @@ data/
 │   ├── crying/
 │   │   ├── sample1.wav
 │   │   ├── sample2.wav
-│   │   └── ...
+│   │   └── 
 │   ├── shouting/
-│   │   └── ...
+│   │   └── 
 │   ├── screaming/
-│   │   └── ...
+│   │   └── 
 │   ├── banging/
-│   │   └── ...
+│   │   └──
 │   ├── glass_breaking/
-│   │   └── ...
+│   │   └──
 │   └── normal/
-│       └── ...
+│       └──
 ```
 
 ### Recommended Datasets
